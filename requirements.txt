@@ -1,0 +1,26 @@
+# Copyright (c) 2026 Robert August Vincent II <pillarsdotnet@gmail.com>
+# Co-author: Claude Code.
+#
+# NOT AN INSTALL MANIFEST. Nothing installs from this file. md2docx has no
+# required Python dependency; PyYAML is a Recommends, imported lazily and
+# only when the configuration file is YAML. Running
+# `pip install -r requirements.txt` would pull an old pinned wheel from
+# PyPI; don't.
+#
+# This file exists so the vulnerability gate has something to read. `trivy
+# fs` scans lock files and a file named exactly requirements.txt; a
+# pyproject.toml dependency list is not one of them -- and this project's is
+# empty anyway -- so without this the scan in .forgejo/workflows/registry.yml
+# reported "Supported files for scanner(s) not found" and passed having
+# checked nothing. Measured 2026-12-14.
+#
+# One pin per supported Ubuntu series, naming the upstream version that
+# series' python3-yaml carries. Keep these in step with the series matrix in
+# .forgejo/workflows/registry.yml; `rmadison -u ubuntu python3-yaml` gives
+# the versions.
+#
+# tomli is deliberately absent. load_toml falls back to it only on Python
+# 3.11 and older, and every series in the matrix ships 3.12 or newer, so
+# nothing the deb installs ever imports it.
+PyYAML==6.0.1  # noble    24.04 (python3-yaml 6.0.1-2build2)
+PyYAML==6.0.3  # resolute 26.04 and stonking 26.10 (python3-yaml 6.0.3-1build1)

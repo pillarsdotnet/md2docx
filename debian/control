@@ -10,7 +10,7 @@ Build-Depends:
  python3-setuptools,
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
-Homepage: https://forgejo.bobbalisa.org/pillarsdotnet/md2docx
+Homepage: https://github.com/pillarsdotnet/md2docx
 
 Package: md2docx
 Architecture: all
